@@ -145,8 +145,7 @@ if(!sb){const n=done()?1:0;show(n);m.textContent='Demo mode: add your Supabase U
 else{const{data,error}=await sb.rpc('support_count');if(!error)show(Number(data));else{console.error(error);m.textContent='Could not load the count: '+error.message}}
 $('#sup').onclick=async()=>{if(done())return;const b=$('#sup');b.disabled=true;
 if(!sb){mark();show(1);lock();m.textContent='Saved on this device only.';return}
-try{let{data:{session}}=await sb.auth.getSession();if(!session){const r=await sb.auth.signInAnonymously();if(r.error)throw r.error}
-const{data,error}=await sb.rpc('cast_support');if(error)throw error;
+try{const{data,error}=await sb.rpc('cast_support');if(error)throw error;if(data.status==='noip')throw new Error('Could not verify your connection.');
 mark();show(Number(data.count));lock();m.textContent=data.status==='ok'?'Thank you! Your support has been counted.':'You have already supported. Thank you!'}
 catch(e){b.disabled=false;console.error(e);m.textContent='Something went wrong: '+(e&&e.message?e.message:e)}}}
 
