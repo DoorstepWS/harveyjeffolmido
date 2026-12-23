@@ -132,21 +132,26 @@ return hero(`Commitment ${i+1} of 7`,p.e+' '+p.t,p.i,'')+`<section><div class="w
 about:()=>hero('About','Meet '+nm[0],'A neighbor and builder of ideas, committed to open, honest and results-driven service.')+`<section><div class="wrap split"><div class="portrait" aria-label="Photo placeholder">${nm[0][0]}${nm[nm.length-1][0]}</div><div><h2 class="t">${NAME}</h2><p>I believe public service starts with listening and ends with results that people can verify. This platform is my promise to put progress, accountability and opportunity at the center of every decision.</p><p class="lead" id="story"><!-- EDIT HERE: your personal story. -->My full story will be added here soon.</p></div></div></section>
 <section class="alt"><div class="wrap"><h2 class="t">What I stand for</h2><div class="grid"><div class="card"><div class="e">🤝</div><h3>Service</h3><p>Leadership is about serving people, not being served.</p></div><div class="card"><div class="e">🔎</div><h3>Honesty</h3><p>Open books, open plans and straight answers.</p></div><div class="card"><div class="e">🧭</div><h3>Vision</h3><p>Decisions made with the next generation in mind.</p></div><div class="card"><div class="e">🛠️</div><h3>Results</h3><p>Goals with timelines, and progress that can be checked.</p></div></div></div></section>
 <section><div class="wrap split"><div class="card"><h3>FeDemoPublic</h3><p>I created the FeDemoPublic parliamentary system, a model built around transparency, limited terms and a firm stand against corruption and political dynasties. Those ideas shape how I think about public trust.</p></div><div class="card"><h3>Get in touch</h3><p>Have a question or an idea for the platform? Contact details will be added here. In the meantime, show your support on the <a href="#/support" style="color:var(--gd);font-weight:600">Support page</a>.</p></div></div></section>`,
-support:()=>hero('Support','Stand with this vision','Every supporter counts. Add your name once, and help show that people want progress and accountability.')+`<section><div class="wrap split"><div class="count"><span>Supporters so far</span><b id="cnt">0</b><button class="btn" id="sup">Support</button><p id="msg" role="status"></p></div><div><h2 class="t">How it works</h2><p>Tap <b>Support</b> once to add one to the count. To keep the count honest, each person can support only one time. Your support is recorded on a secure database and remembered on this device.</p><div class="card" style="margin-top:16px"><h3>Why it matters</h3><p>A visible base of support shows that these seven commitments reflect what real people want.</p></div><div class="card" style="margin-top:12px"><h3>Share the platform</h3><p>Tell a friend or neighbor to read the platform and add their support too.</p></div></div></div></section>`};
+support:()=>hero('Support','Stand with this vision','Every supporter counts. Add your name once, and help show that people want progress and accountability.')+`<section><div class="wrap split"><div class="count"><span>Supporters so far</span><b id="cnt">0</b><span id="uid" style="display:block;margin:10px 0 18px;color:var(--gd2);font-weight:600"></span><button class="btn" id="sup">Support</button><p id="msg" role="status"></p></div><div><h2 class="t">How it works</h2><p>Tap <b>Support</b> once to add one to the count. To keep the count honest, each person can support only one time. Your support is recorded on a secure database and remembered on this device.</p><div class="card" style="margin-top:16px"><h3>Why it matters</h3><p>A visible base of support shows that these seven commitments reflect what real people want.</p></div><div class="card" style="margin-top:12px"><h3>Share the platform</h3><p>Tell a friend or neighbor to read the platform and add their support too.</p></div></div></div></section>`};
 
 /* ---- Support (Supabase + localStorage) ---- */
-const LS='platform2035-supported',ok=CFG.url.startsWith('http'),sb=ok&&window.supabase?supabase.createClient(CFG.url,CFG.key):null;
+const LS='platform2035-supported-v2',ok=CFG.url.startsWith('http'),sb=ok&&window.supabase?supabase.createClient(CFG.url,CFG.key):null;
 let cur=0;const done=()=>{try{return localStorage.getItem(LS)==='1'}catch(e){return false}};
 const mark=()=>{try{localStorage.setItem(LS,'1')}catch(e){}};
 function show(n){const el=$('#cnt');if(!el)return;const from=cur;cur=n;const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/600);el.textContent=Math.round(from+(n-from)*p).toLocaleString();if(p<1)requestAnimationFrame(f)})(t0)}
 function lock(){const b=$('#sup');if(b){b.disabled=true;b.textContent='Thank you for your support'}}
-async function initSupport(){const m=$('#msg');cur=0;if(done())lock();
-if(!sb){const n=done()?1:0;show(n);m.textContent='Demo mode: add your Supabase URL and key to count supporters across devices.';}
-else{const{data,error}=await sb.rpc('support_count');if(!error)show(Number(data));else{console.error(error);m.textContent='Could not load the count: '+error.message}}
-$('#sup').onclick=async()=>{if(done())return;const b=$('#sup');b.disabled=true;
+function tok(){try{let t=localStorage.getItem('platform2035-id');if(!t){t=(crypto.randomUUID?crypto.randomUUID():Date.now()+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2));localStorage.setItem('platform2035-id',t)}return t}catch(e){return null}}
+async function initSupport(){const m=$('#msg'),u=$('#uid'),b=$('#sup');cur=0;
+if(!sb){if(done())lock();show(done()?1:0);u.textContent='Demo mode';m.textContent='Demo mode: add your Supabase URL and key to count supporters across devices.'}
+else{const t=tok();if(!t){m.textContent='Please allow browser storage to support.';b.disabled=true;return}
+const c=await sb.rpc('support_count');if(!c.error)show(Number(c.data));else m.textContent='Could not load the count: '+c.error.message;
+const j=await sb.rpc('join_visitor',{p_token:t});
+if(j.error)m.textContent='Could not register visitor: '+j.error.message;
+else{u.textContent='Your ID: '+j.data.handle;if(j.data.supported){mark();lock()}else{try{localStorage.removeItem(LS)}catch(e){}}}}
+b.onclick=async()=>{if(b.disabled)return;b.disabled=true;
 if(!sb){mark();show(1);lock();m.textContent='Saved on this device only.';return}
-try{const{data,error}=await sb.rpc('cast_support');if(error)throw error;if(data.status==='noip')throw new Error('Could not verify your connection.');
-mark();show(Number(data.count));lock();m.textContent=data.status==='ok'?'Thank you! Your support has been counted.':'You have already supported. Thank you!'}
+try{const{data,error}=await sb.rpc('cast_support',{p_token:tok()});if(error)throw error;
+mark();show(Number(data.count));lock();u.textContent='Your ID: '+data.handle;m.textContent=data.status==='ok'?'Thank you! Your support has been counted.':'You have already supported. Thank you!'}
 catch(e){b.disabled=false;console.error(e);m.textContent='Something went wrong: '+(e&&e.message?e.message:e)}}}
 
 /* ---- Router ---- */
