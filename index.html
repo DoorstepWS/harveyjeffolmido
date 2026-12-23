@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Platform 2035</title>
+<meta name="description" content="Personal political platform for 2035: progress, accountability, health, agriculture, education, technology and a better future.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;700&family=Public+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f4f6fb;--sf:#fff;--ink:#0b1633;--mut:#55608a;--ln:#d9dfef;--nv:#0b1f4d;--nv2:#183a82;--gd:#c9a227;--gd2:#e6c25a;box-sizing:border-box}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07122b;--sf:#0d1b3f;--ink:#eef2fb;--mut:#a3b0d4;--ln:#1f3166;--nv:#050d22;--nv2:#1d44a0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#07122b;--sf:#0d1b3f;--ink:#eef2fb;--mut:#a3b0d4;--ln:#1f3166;--nv:#050d22;--nv2:#1d44a0;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Public Sans",system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--nv);z-index:30}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;line-height:1.15;margin:0}
+a{color:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--nv);color:#fff;border-bottom:3px solid var(--gd)}
+.hd{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.logo{font:700 20px Newsreader,serif;text-decoration:none;white-space:nowrap}.logo span{color:var(--gd2)}
+nav{display:flex;gap:4px;overflow-x:auto}nav a{text-decoration:none;padding:6px 14px;border-radius:999px;font-size:14px;opacity:.85;transition:.2s}nav a:hover{opacity:1;background:#ffffff18}nav a[aria-current=page]{background:var(--gd);color:var(--nv);opacity:1;font-weight:600}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.hero{background:radial-gradient(900px 400px at 85% 0,#c9a22733,transparent 60%),linear-gradient(135deg,var(--nv),var(--nv2));color:#fff;padding:72px 0 64px;position:relative;overflow:hidden}
+.hero::after{content:"2035";position:absolute;right:-10px;bottom:-40px;font:700 200px Newsreader,serif;color:#fff;opacity:.05;pointer-events:none}
+.hero.s{padding:48px 0 40px}.hero h1{font-size:clamp(38px,7vw,68px);max-width:780px}.hero h1 em{color:var(--gd2);font-style:normal}.hero p{max-width:620px;font-size:18px;opacity:.9}
+.tag{display:inline-block;border:1px solid var(--gd2);color:var(--gd2);border-radius:999px;padding:2px 14px;font-size:13px;margin-bottom:16px}
+.btn{display:inline-block;background:var(--gd);color:#0b1633;font:600 15px "Public Sans",sans-serif;padding:12px 24px;border-radius:8px;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,filter .2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn.o{background:none;color:#fff;border:1px solid #ffffff88;margin-left:8px}
+.btn:disabled{opacity:.6;cursor:default;transform:none}
+section{padding:56px 0}.alt{background:var(--sf);border-block:1px solid var(--ln)}
+h2.t{font-size:clamp(28px,4.5vw,40px);margin-bottom:8px}h2.t::after{content:"";display:block;width:56px;height:4px;background:var(--gd);margin-top:10px;border-radius:2px}.lead{color:var(--mut);max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:28px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:22px;text-decoration:none;display:block;transition:transform .25s,border-color .25s,box-shadow .25s}
+a.card:hover{transform:translateY(-4px);border-color:var(--gd);box-shadow:0 10px 24px #0b1f4d22}.card .e{font-size:30px}.card h3{font-size:22px;margin:8px 0 6px}.card p{margin:0;color:var(--mut);font-size:15px}.card small{display:block;margin-top:12px;color:var(--gd);font-weight:600}
+.edu{border:2px dashed var(--gd);border-radius:12px;padding:28px;background:var(--sf)}.edu .blank{min-height:180px;color:var(--mut);font-style:italic}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}@media(max-width:760px){.split{grid-template-columns:1fr}}
+.sec{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:22px 0;border-bottom:1px solid var(--ln)}.sec b{font:700 34px Newsreader,serif;color:var(--gd)}.sec h3{font-size:22px;margin-bottom:4px}.sec p{margin:0;color:var(--mut)}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:32px}.pn a{border:1px solid var(--ln);border-radius:8px;padding:10px 18px;text-decoration:none;background:var(--sf);font-weight:500}.pn a:hover{border-color:var(--gd)}
+.back{color:var(--gd2);text-decoration:none;font-size:14px;display:inline-block;margin-bottom:12px}
+.portrait{aspect-ratio:1;max-width:260px;border-radius:16px;background:linear-gradient(135deg,var(--nv2),var(--nv));border:3px solid var(--gd);color:var(--gd2);display:flex;align-items:center;justify-content:center;font:700 72px Newsreader,serif}
+.count{background:linear-gradient(135deg,var(--nv),var(--nv2));color:#fff;border:2px solid var(--gd);border-radius:18px;padding:40px 20px;text-align:center}
+.count b{display:block;font:700 clamp(64px,16vw,120px)/1 Newsreader,serif;color:var(--gd2)}.count span{opacity:.85}
+#msg{min-height:26px;margin:14px 0 0;color:var(--gd2);font-size:15px}
+.strip{background:var(--nv);color:#fff;border-radius:14px;padding:32px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:8px}.strip h3{font-size:26px}
+footer{background:var(--nv);color:#c9d3ee;margin-top:40px;padding:32px 0;border-top:3px solid var(--gd);font-size:14px}footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}footer a{margin-right:14px;text-decoration:none}footer b{font:700 18px Newsreader,serif;color:var(--gd2)}
+:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="hd"><a class="logo" href="#/home" id="lg"></a>
+<nav aria-label="Main"><a href="#/home" data-p="home">Home</a><a href="#/platform" data-p="platform">Platform</a><a href="#/about" data-p="about">About</a><a href="#/support" data-p="support">Support</a></nav></div></header>
+<main id="app"></main>
+<footer><div class="wrap"><div><b id="fn"></b><br>Platform 2035 · Progress, accountability and a better future.</div><div><a href="#/home">Home</a><a href="#/platform">Platform</a><a href="#/about">About</a><a href="#/support">Support</a></div></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+/* ===== EDIT THESE ===== */
+const NAME='Harvey Jeff Olmido';
+const CFG={url:'YOUR_SUPABASE_URL',key:'YOUR_SUPABASE_ANON_KEY'};
+/* ====================== */
+const $=s=>document.querySelector(s);
+const PL=[
+{k:'progress',e:'📈',t:'Progress',i:'Steady, measurable growth that reaches every household, not only the center of town.',s:[
+'Roads and connectivity|All-weather roads that link every barangay to markets, schools and hospitals.',
+'Jobs and local economy|Support for local employers and training that turns local skills into steady incomes.',
+'Planned growth|Land use and zoning plans written with residents, so growth is orderly and fair.',
+'Public services|Faster, friendlier service at government offices, with clear timelines for every request.',
+'Affordable housing|Safe, affordable homes and secure land titles for working families.',
+'Small business|Simple permits, micro-loans and mentoring for new and growing businesses.',
+'Measuring results|Public progress scorecards every year, so people can see what was done and what was not.']},
+{k:'accountability',e:'⚖️',t:'Accountability',i:'Public office is public trust. Every peso and every decision should be open to the people.',s:[
+'Open budget|Every budget, contract and project published in plain language.',
+'Wealth declaration|Full declaration of assets before and after service, open to the public.',
+'Regular reports|Annual public reports with town-hall sessions where anyone can ask questions.',
+'Fair hiring|Jobs and contracts awarded by merit and open bidding, never by connections.',
+'No dynasties|Support for rules that stop power from concentrating in a few families.',
+'Citizen complaints|A simple, protected channel to report wrongdoing without fear.',
+'Independent audits|Welcoming outside audits and acting on every finding.']},
+{k:'health',e:'🩺',t:'Health',i:'Good health is the foundation of every family’s future. Care should be close, affordable and dependable.',s:[
+'Strong local clinics|Well-staffed, well-equipped health centers within reach of every community.',
+'Prevention first|Vaccination, screening and nutrition programs that catch problems early.',
+'Mothers and children|Prenatal care, safe delivery and healthy early years for every child.',
+'Mental health|Counseling and community support so no one faces hardship alone.',
+'Clean water and sanitation|Safe drinking water and proper sanitation as basic rights.',
+'Emergency response|Ambulances, trained responders and a clear emergency plan for every area.',
+'Affordable medicine|Reliable supply of essential medicines at fair prices.']},
+{k:'agriculture',e:'🌾',t:'Agriculture',i:'Farmers feed the nation. Their work deserves fair prices, modern tools and a secure future.',s:[
+'Irrigation|Reliable water systems that protect harvests in dry and wet seasons.',
+'Farm-to-market access|Better farm roads so crops reach buyers faster and fresher.',
+'Fair prices|Direct marketing and cooperatives so farmers keep more of what they earn.',
+'Modern equipment|Shared machinery and affordable access to better seeds and techniques.',
+'Climate-smart farming|Training in methods that withstand drought, floods and changing weather.',
+'Young farmers|Support and credit that make farming a proud, viable career for the next generation.',
+'Storage and processing|Drying, storage and processing facilities that add value locally.']},
+{k:'education',e:'🎓',t:'Education',i:'Every learner deserves a safe school, a good teacher and a real path to opportunity.',s:[
+'Safe classrooms|Repair and build classrooms that are safe, bright and ready for learning.',
+'Supported teachers|Training, fair support and better tools for the people who shape our children.',
+'Scholarships|Financial help so talent is never stopped by a lack of money.',
+'Skills training|Technical and vocational programs matched to real local jobs.',
+'Early learning|Strong day care and early learning so every child starts school ready.',
+'Libraries and learning spaces|Community libraries and study spaces with books and internet access.',
+'Education for all|Inclusive support for learners with disabilities, indigenous learners and out-of-school youth.']},
+{k:'technology',e:'💻',t:'Technology',i:'Technology should make life simpler and fairer, and it should reach everyone.',s:[
+'Digital services|Permits, payments and records available online and on a phone.',
+'Reliable connectivity|Public internet access in town centers, schools and barangay halls.',
+'Digital skills|Free training so students, farmers and workers can use technology confidently.',
+'Innovation hubs|Spaces for young people to build, learn and launch local ideas.',
+'Data privacy|Strong protection of personal information in every government system.',
+'Technology for farms and health|Using data, sensors and telehealth to support farmers and patients.',
+'Open data|Public data released openly so citizens and researchers can use it.']},
+{k:'better-future',e:'🌅',t:'Better Future',i:'The choices we make now decide what our children inherit. We plan for 2035 and beyond.',s:[
+'Youth|Real voice, training and opportunity for young people in decisions that affect them.',
+'Environment|Protect forests, rivers and farmland, and manage waste responsibly.',
+'Clean energy|Move public buildings toward affordable, renewable power.',
+'Culture and heritage|Celebrate and protect local traditions, languages and community life.',
+'Disaster resilience|Early warning, evacuation plans and rebuilding funds before the next storm.',
+'Inclusion|Equal opportunity for women, elders, persons with disabilities and indigenous peoples.',
+'Long-term planning|A published 10-year plan that continues beyond any one election cycle.']}];
+const nm=NAME.split(' ');document.title=NAME+' · Platform 2035';
+$('#lg').innerHTML=NAME+' <span>· 2035</span>';$('#fn').textContent=NAME;
+
+const hero=(tag,h,p,x='')=>`<div class="hero s"><div class="wrap"><span class="tag">${tag}</span><h1>${h}</h1><p>${p}</p>${x}</div></div>`;
+const cards=()=>PL.map(p=>`<a class="card" href="#/platform/${p.k}"><div class="e">${p.e}</div><h3>${p.t}</h3><p>${p.i.split('.')[0]}.</p><small>Read more →</small></a>`).join('');
+const V={
+home:()=>`<div class="hero"><div class="wrap"><span class="tag">Platform 2035</span><h1>Progress you can <em>see</em>.<br>Leadership you can <em>trust</em>.</h1><p>Seven commitments for a healthier, fairer and more prosperous community. Read them, question them and help shape them.</p><a class="btn" href="#/platform">Explore the platform</a><a class="btn o" href="#/support">Show your support</a></div></div>
+<section><div class="wrap"><h2 class="t">Seven commitments</h2><p class="lead">Each one comes with seven concrete focus areas. Tap any card to read it.</p><div class="grid">${cards()}</div></div></section>
+<section class="alt"><div class="wrap"><div class="edu"><h2 class="t">Educational Background</h2><div class="blank" id="edu"><!-- EDIT HERE: write your educational background article inside this box. -->Article coming soon.</div></div></div></section>
+<section><div class="wrap split"><div><h2 class="t">Why 2035?</h2><p>Real change takes more than one season. A ten-year horizon gives time to listen, plan, build and measure, and to be judged on results.</p></div><div><h3>How this platform works</h3><p class="lead">Listen first. Publish plans in plain language. Report progress every year. Correct course when the people say so.</p></div></div>
+<div class="wrap"><div class="strip"><div><h3>Believe in this vision?</h3><span>Add your name to the count of supporters.</span></div><a class="btn" href="#/support">Support now</a></div></div></section>`,
+platform:()=>hero('Platform','Seven commitments, one direction','Tap any commitment to open its full article of seven focus areas.')+`<section><div class="wrap"><div class="grid">${cards()}</div></div></section>`,
+detail:k=>{const i=PL.findIndex(p=>p.k===k);if(i<0)return V.platform();const p=PL[i],a=PL[(i+6)%7],b=PL[(i+1)%7];
+return hero(`Commitment ${i+1} of 7`,p.e+' '+p.t,p.i,'')+`<section><div class="wrap"><a class="back" href="#/platform">← All commitments</a>${p.s.map((s,n)=>{const[t,d]=s.split('|');return `<div class="sec"><b>0${n+1}</b><div><h3>${t}</h3><p>${d}</p></div></div>`}).join('')}<div class="pn"><a href="#/platform/${a.k}">← ${a.t}</a><a href="#/support">Support this platform</a><a href="#/platform/${b.k}">${b.t} →</a></div></div></section>`},
+about:()=>hero('About','Meet '+nm[0],'A neighbor and builder of ideas, committed to open, honest and results-driven service.')+`<section><div class="wrap split"><div class="portrait" aria-label="Photo placeholder">${nm[0][0]}${nm[nm.length-1][0]}</div><div><h2 class="t">${NAME}</h2><p>I believe public service starts with listening and ends with results that people can verify. This platform is my promise to put progress, accountability and opportunity at the center of every decision.</p><p class="lead" id="story"><!-- EDIT HERE: your personal story. -->My full story will be added here soon.</p></div></div></section>
+<section class="alt"><div class="wrap"><h2 class="t">What I stand for</h2><div class="grid"><div class="card"><div class="e">🤝</div><h3>Service</h3><p>Leadership is about serving people, not being served.</p></div><div class="card"><div class="e">🔎</div><h3>Honesty</h3><p>Open books, open plans and straight answers.</p></div><div class="card"><div class="e">🧭</div><h3>Vision</h3><p>Decisions made with the next generation in mind.</p></div><div class="card"><div class="e">🛠️</div><h3>Results</h3><p>Goals with timelines, and progress that can be checked.</p></div></div></div></section>
+<section><div class="wrap split"><div class="card"><h3>FeDemoPublic</h3><p>I created the FeDemoPublic parliamentary system, a model built around transparency, limited terms and a firm stand against corruption and political dynasties. Those ideas shape how I think about public trust.</p></div><div class="card"><h3>Get in touch</h3><p>Have a question or an idea for the platform? Contact details will be added here. In the meantime, show your support on the <a href="#/support" style="color:var(--gd);font-weight:600">Support page</a>.</p></div></div></section>`,
+support:()=>hero('Support','Stand with this vision','Every supporter counts. Add your name once, and help show that people want progress and accountability.')+`<section><div class="wrap split"><div class="count"><span>Supporters so far</span><b id="cnt">0</b><button class="btn" id="sup">Support</button><p id="msg" role="status"></p></div><div><h2 class="t">How it works</h2><p>Tap <b>Support</b> once to add one to the count. To keep the count honest, each person can support only one time. Your support is recorded on a secure database and remembered on this device.</p><div class="card" style="margin-top:16px"><h3>Why it matters</h3><p>A visible base of support shows that these seven commitments reflect what real people want.</p></div><div class="card" style="margin-top:12px"><h3>Share the platform</h3><p>Tell a friend or neighbor to read the platform and add their support too.</p></div></div></div></section>`};
+
+/* ---- Support (Supabase + localStorage) ---- */
+const LS='platform2035-supported',ok=CFG.url.startsWith('http'),sb=ok&&window.supabase?supabase.createClient(CFG.url,CFG.key):null;
+let cur=0;const done=()=>{try{return localStorage.getItem(LS)==='1'}catch(e){return false}};
+const mark=()=>{try{localStorage.setItem(LS,'1')}catch(e){}};
+function show(n){const el=$('#cnt');if(!el)return;const from=cur;cur=n;const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/600);el.textContent=Math.round(from+(n-from)*p).toLocaleString();if(p<1)requestAnimationFrame(f)})(t0)}
+function lock(){const b=$('#sup');if(b){b.disabled=true;b.textContent='Thank you for your support'}}
+async function initSupport(){const m=$('#msg');cur=0;if(done())lock();
+if(!sb){const n=done()?1:0;show(n);m.textContent='Demo mode: add your Supabase URL and key to count supporters across devices.';}
+else{const{data,error}=await sb.rpc('support_count');if(!error)show(Number(data));else m.textContent='Could not load the count right now.'}
+$('#sup').onclick=async()=>{if(done())return;const b=$('#sup');b.disabled=true;
+if(!sb){mark();show(1);lock();m.textContent='Saved on this device only.';return}
+try{let{data:{session}}=await sb.auth.getSession();if(!session){const r=await sb.auth.signInAnonymously();if(r.error)throw r.error}
+const{data,error}=await sb.rpc('cast_support');if(error)throw error;
+mark();show(Number(data.count));lock();m.textContent=data.status==='ok'?'Thank you! Your support has been counted.':'You have already supported. Thank you!'}
+catch(e){b.disabled=false;m.textContent='Something went wrong. Please try again.'}}}
+
+/* ---- Router ---- */
+function route(){const h=(location.hash.replace(/^#\/?/,'')||'home').split('/'),p=h[0];
+const html=p==='platform'&&h[1]?V.detail(h[1]):(V[p]||V.home)();
+$('#app').innerHTML=html;window.scrollTo(0,0);
+document.querySelectorAll('nav a').forEach(a=>a.dataset.p===p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+if(p==='support')initSupport()}
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
