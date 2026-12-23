@@ -142,13 +142,13 @@ function show(n){const el=$('#cnt');if(!el)return;const from=cur;cur=n;const t0=
 function lock(){const b=$('#sup');if(b){b.disabled=true;b.textContent='Thank you for your support'}}
 async function initSupport(){const m=$('#msg');cur=0;if(done())lock();
 if(!sb){const n=done()?1:0;show(n);m.textContent='Demo mode: add your Supabase URL and key to count supporters across devices.';}
-else{const{data,error}=await sb.rpc('support_count');if(!error)show(Number(data));else m.textContent='Could not load the count right now.'}
+else{const{data,error}=await sb.rpc('support_count');if(!error)show(Number(data));else{console.error(error);m.textContent='Could not load the count: '+error.message}}
 $('#sup').onclick=async()=>{if(done())return;const b=$('#sup');b.disabled=true;
 if(!sb){mark();show(1);lock();m.textContent='Saved on this device only.';return}
 try{let{data:{session}}=await sb.auth.getSession();if(!session){const r=await sb.auth.signInAnonymously();if(r.error)throw r.error}
 const{data,error}=await sb.rpc('cast_support');if(error)throw error;
 mark();show(Number(data.count));lock();m.textContent=data.status==='ok'?'Thank you! Your support has been counted.':'You have already supported. Thank you!'}
-catch(e){b.disabled=false;m.textContent='Something went wrong. Please try again.'}}}
+catch(e){b.disabled=false;console.error(e);m.textContent='Something went wrong: '+(e&&e.message?e.message:e)}}}
 
 /* ---- Router ---- */
 function route(){const h=(location.hash.replace(/^#\/?/,'')||'home').split('/'),p=h[0];
