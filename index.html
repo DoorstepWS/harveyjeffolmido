@@ -16,9 +16,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 h1,h2,h3{font-family:Newsreader,Georgia,serif;line-height:1.15;margin:0}
 a{color:inherit}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--nv);color:#fff;border-bottom:3px solid var(--gd)}
-.hd{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.hd{position:relative;max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px}
 .logo{font:700 20px Newsreader,serif;text-decoration:none;white-space:nowrap}.logo span{color:var(--gd2)}
-nav{display:flex;gap:4px;overflow-x:auto}nav a{text-decoration:none;padding:6px 14px;border-radius:999px;font-size:14px;opacity:.85;transition:.2s}nav a:hover{opacity:1;background:#ffffff18}nav a[aria-current=page]{background:var(--gd);color:var(--nv);opacity:1;font-weight:600}
+.bg{background:none;border:1px solid #ffffff55;border-radius:8px;width:44px;height:40px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer;transition:background .2s}.bg:hover{background:#ffffff18}
+.bg i{display:block;width:20px;height:2px;background:#fff;border-radius:2px;transition:transform .25s,opacity .25s}
+.bg[aria-expanded=true] i:nth-child(1){transform:translateY(7px) rotate(45deg)}.bg[aria-expanded=true] i:nth-child(2){opacity:0}.bg[aria-expanded=true] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+nav{position:absolute;right:12px;top:calc(100% + 6px);width:min(280px,calc(100vw - 24px));background:var(--sf);color:var(--ink);border:1px solid var(--ln);border-top:3px solid var(--gd);border-radius:12px;box-shadow:0 16px 40px #0b1f4d44;padding:8px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility .2s}
+nav.open{opacity:1;visibility:visible;transform:none}nav small{padding:8px 14px 4px;color:var(--mut);font-size:12px}
+nav a{text-decoration:none;padding:12px 14px;border-radius:8px;font-weight:500;transition:background .2s}nav a:hover{background:var(--bg)}nav a[aria-current=page]{background:var(--gd);color:#0b1633;font-weight:600}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 .hero{background:radial-gradient(900px 400px at 85% 0,#c9a22733,transparent 60%),linear-gradient(135deg,var(--nv),var(--nv2));color:#fff;padding:72px 0 64px;position:relative;overflow:hidden}
 .hero::after{content:"2035";position:absolute;right:-10px;bottom:-40px;font:700 200px Newsreader,serif;color:#fff;opacity:.05;pointer-events:none}
@@ -48,7 +53,7 @@ footer{background:var(--nv);color:#c9d3ee;margin-top:40px;padding:32px 0;border-
 </head>
 <body>
 <header><div class="hd"><a class="logo" href="#/home" id="lg"></a>
-<nav aria-label="Main"><a href="#/home" data-p="home">Home</a><a href="#/platform" data-p="platform">Platform</a><a href="#/about" data-p="about">About</a><a href="#/support" data-p="support">Support</a></nav></div></header>
+<button class="bg" id="bg" aria-label="Menu" aria-expanded="false" aria-controls="mn"><i></i><i></i><i></i></button><nav id="mn" aria-label="Main"><small>Menu</small><a href="#/home" data-p="home">Home</a><a href="#/platform" data-p="platform">Platform</a><a href="#/about" data-p="about">About</a><a href="#/support" data-p="support">Support</a></nav></div></header>
 <main id="app"></main>
 <footer><div class="wrap"><div><b id="fn"></b><br>Platform 2035 · Progress, accountability and a better future.</div><div><a href="#/home">Home</a><a href="#/platform">Platform</a><a href="#/about">About</a><a href="#/support">Support</a></div></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -123,7 +128,7 @@ const cards=()=>PL.map(p=>`<a class="card" href="#/platform/${p.k}"><div class="
 const V={
 home:()=>`<div class="hero"><div class="wrap"><span class="tag">Platform 2035</span><h1>Progress you can <em>see</em>.<br>Leadership you can <em>trust</em>.</h1><p>Seven commitments for a healthier, fairer and more prosperous community. Read them, question them and help shape them.</p><a class="btn" href="#/platform">Explore the platform</a><a class="btn o" href="#/support">Show your support</a></div></div>
 <section><div class="wrap"><h2 class="t">Seven commitments</h2><p class="lead">Each one comes with seven concrete focus areas. Tap any card to read it.</p><div class="grid">${cards()}</div></div></section>
-<section class="alt"><div class="wrap"><div class="edu"><h2 class="t">Educational Background</h2><div class="blank" id="edu"><!-- EDIT HERE: write your educational background article inside this box. -->Article coming soon.</div></div></div></section>
+<section class="alt"><div class="wrap"><div class="edu"><h2 class="t">Educational Background</h2><div id="edu"><!-- EDIT HERE: add more to your educational background. --><h3>We the People: Civic Engagement in a Constitutional Democracy</h3><p><b>Harvard Online</b></p><p>I studied this course online with Harvard, learning how citizens take part in a constitutional democracy and why an active, informed public matters. It shapes how I think about accountability, public trust and service.</p></div></div></div></section>
 <section><div class="wrap split"><div><h2 class="t">Why 2035?</h2><p>Real change takes more than one season. A ten-year horizon gives time to listen, plan, build and measure, and to be judged on results.</p></div><div><h3>How this platform works</h3><p class="lead">Listen first. Publish plans in plain language. Report progress every year. Correct course when the people say so.</p></div></div>
 <div class="wrap"><div class="strip"><div><h3>Believe in this vision?</h3><span>Add your name to the count of supporters.</span></div><a class="btn" href="#/support">Support now</a></div></div></section>`,
 platform:()=>hero('Platform','Seven commitments, one direction','Tap any commitment to open its full article of seven focus areas.')+`<section><div class="wrap"><div class="grid">${cards()}</div></div></section>`,
@@ -131,7 +136,7 @@ detail:k=>{const i=PL.findIndex(p=>p.k===k);if(i<0)return V.platform();const p=P
 return hero(`Commitment ${i+1} of 7`,p.e+' '+p.t,p.i,'')+`<section><div class="wrap"><a class="back" href="#/platform">← All commitments</a>${p.s.map((s,n)=>{const[t,d]=s.split('|');return `<div class="sec"><b>0${n+1}</b><div><h3>${t}</h3><p>${d}</p></div></div>`}).join('')}<div class="pn"><a href="#/platform/${a.k}">← ${a.t}</a><a href="#/support">Support this platform</a><a href="#/platform/${b.k}">${b.t} →</a></div></div></section>`},
 about:()=>hero('About','Meet '+nm[0],'A neighbor and builder of ideas, committed to open, honest and results-driven service.')+`<section><div class="wrap split"><div class="portrait" aria-label="Photo placeholder">${nm[0][0]}${nm[nm.length-1][0]}</div><div><h2 class="t">${NAME}</h2><p>I believe public service starts with listening and ends with results that people can verify. This platform is my promise to put progress, accountability and opportunity at the center of every decision.</p><p class="lead" id="story"><!-- EDIT HERE: your personal story. -->My full story will be added here soon.</p></div></div></section>
 <section class="alt"><div class="wrap"><h2 class="t">What I stand for</h2><div class="grid"><div class="card"><div class="e">🤝</div><h3>Service</h3><p>Leadership is about serving people, not being served.</p></div><div class="card"><div class="e">🔎</div><h3>Honesty</h3><p>Open books, open plans and straight answers.</p></div><div class="card"><div class="e">🧭</div><h3>Vision</h3><p>Decisions made with the next generation in mind.</p></div><div class="card"><div class="e">🛠️</div><h3>Results</h3><p>Goals with timelines, and progress that can be checked.</p></div></div></div></section>
-<section><div class="wrap split"><div class="card"><h3>FeDemoPublic</h3><p>I created the FeDemoPublic parliamentary system, a model built around transparency, limited terms and a firm stand against corruption and political dynasties. Those ideas shape how I think about public trust.</p></div><div class="card"><h3>Get in touch</h3><p>Have a question or an idea for the platform? Contact details will be added here. In the meantime, show your support on the <a href="#/support" style="color:var(--gd);font-weight:600">Support page</a>.</p></div></div></section>`,
+<section><div class="wrap split"><div class="card"><h3>How I work</h3><p>I listen first, publish plans in plain language, report progress every year and change course when the people ask. Public office is public trust.</p></div><div class="card"><h3>Get in touch</h3><p>Have a question or an idea for the platform? Contact details will be added here. In the meantime, show your support on the <a href="#/support" style="color:var(--gd);font-weight:600">Support page</a>.</p></div></div></section>`,
 support:()=>hero('Support','Stand with this vision','Every supporter counts. Add your name once, and help show that people want progress and accountability.')+`<section><div class="wrap split"><div class="count"><span>Supporters so far</span><b id="cnt">0</b><span id="uid" style="display:block;margin:10px 0 18px;color:var(--gd2);font-weight:600"></span><button class="btn" id="sup">Support</button><p id="msg" role="status"></p></div><div><h2 class="t">How it works</h2><p>Tap <b>Support</b> once to add one to the count. To keep the count honest, each person can support only one time. Your support is recorded on a secure database and remembered on this device.</p><div class="card" style="margin-top:16px"><h3>Why it matters</h3><p>A visible base of support shows that these seven commitments reflect what real people want.</p></div><div class="card" style="margin-top:12px"><h3>Share the platform</h3><p>Tell a friend or neighbor to read the platform and add their support too.</p></div></div></div></section>`};
 
 /* ---- Support (Supabase + localStorage) ---- */
@@ -160,6 +165,9 @@ const html=p==='platform'&&h[1]?V.detail(h[1]):(V[p]||V.home)();
 $('#app').innerHTML=html;window.scrollTo(0,0);
 document.querySelectorAll('nav a').forEach(a=>a.dataset.p===p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 if(p==='support')initSupport()}
+const bg=$('#bg'),mn=$('#mn'),tg=o=>{mn.classList.toggle('open',o);bg.setAttribute('aria-expanded',o)};
+bg.onclick=e=>{e.stopPropagation();tg(!mn.classList.contains('open'))};mn.onclick=()=>tg(false);
+document.addEventListener('click',e=>{if(!mn.contains(e.target))tg(false)});addEventListener('keydown',e=>{if(e.key==='Escape')tg(false)});
 addEventListener('hashchange',route);route();
 </script>
 </body>
